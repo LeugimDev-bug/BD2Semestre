@@ -63,7 +63,7 @@ INSERT INTO pais (id_continente,codigo_iso2,codigo_iso3,nombre) VALUES
 (1,'CF','CAF','República Centroafricana'),
 (1,'CG','COG','Congo'),
 (4,'CH','CHE','Suiza'),
-(1,'CI','CIV','Côte d’Ivoire'),
+(1,'CI','CIV','Costa de Marfil'),
 (5,'CK','COK','Islas Cook'),
 (2,'CL','CHL','Chile'),
 (1,'CM','CMR','Camerún'),
