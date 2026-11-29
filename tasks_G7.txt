@@ -1,0 +1,14 @@
+Consultas sobre la carga original
+
+* Pregunta 1. Encuentre las divisiones administrativas que no tienen código local registrado.
+* Pregunta 2. Presente los países de América cuyos nombres contienen la letra «a» y que tienen divisiones administrativas registradas. No repita países.
+* Pregunta 3. Identifique los continentes que tienen países o territorios registrados, pero ninguna ciudad registrada.
+* Pregunta 4. Determine cuántas divisiones administrativas tiene registradas cada país, incluyendo aquellos con cero registros.
+Consultas de análisis después de la preparación común
+
+Pregunta 5. Calcule la densidad poblacional de cada ciudad que tenga población y superficie conocidas, expresada en habitantes por kilómetro cuadrado con dos decimales.
+Pregunta 6. Presente por país la población acumulada de las ciudades con estimaciones conocidas y la cantidad de ciudades que aportaron al cálculo. Incluya todos los países, aun si no tienen estimaciones.
+Operaciones de mantenimiento
+
+Pregunta 7. Actualice a 320000 habitantes la población de Buenaventura, conservando su superficie y año de referencia.
+Pregunta 8. En una copia desechable, retire las divisiones administrativas de Ecuador que no tengan ciudades asociadas, conservando el país y las divisiones de los demás países. Compruebe el resultado y restaure la copia.
