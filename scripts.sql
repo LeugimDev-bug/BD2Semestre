@@ -503,3 +503,34 @@ WHERE codigo_divipola IN ('05001','05088','76001','76109','76520','76834','27001
 select codigo_divipola, nombre, poblacion_estimada, superficie_km2, anio_referencia
 from ciudad where codigo_divipola in
 ('05001','05088','76001','76109','76520','76834','27001','19001','52001','52356');
+
+
+-- C8 --
+
+insert into departamento (id_pais, codigo_iso3166_2, codigo_local, nombre, tipo)
+values(
+(select id_pais from pais where codigo_iso2 = 'co'),
+'CO-ZPR',
+null,
+'Zona de pruebas',
+'Zona experimental'
+);
+
+-- comprobacion --
+
+select id_departamento, id_pais, codigo_iso3166_2, codigo_local, nombre, tipo
+from departamento where codigo_iso3166_2 = 'CO-ZPR';
+
+-- C9 --
+
+insert into ciudad (id_departamento, codigo_divipola, nombre, poblacion_estimada, superficie_km2, anio_referencia) values(
+(select id_departamento from departamento where codigo_iso3166_2 = 'CO-ZPR'),
+null, 'puerto laboratorio',
+12000, 40.00, 2026
+),
+(
+(select id_departamento from departamento where codigo_iso3166_2 = 'CO-ZPR'),
+null, 'Villa Ensayo', 8000, 25.00, 2026
+);
+
+-- comprobacion --
