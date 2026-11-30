@@ -411,3 +411,95 @@ from pais p
 left join departamento d on p.id_pais = d.id_pais group by p.id_pais, p.codigo_iso2, p.nombre
 order by total_divisiones desc, p.nombre asc;
 
+-- C2 --
+
+ALTER TABLE ciudad
+ADD COLUMN superficie_km2 DECIMAL(10,2) NULL
+CHECK (superficie_km2 IS NULL OR superficie_km2 > 0);
+
+DESCRIBE ciudad;
+
+-- C3 --
+
+ALTER TABLE ciudad
+ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;
+SELECT id_ciudad, nombre, activo FROM ciudad LIMIT 10;
+
+
+-- C4 --
+
+ALTER TABLE ciudad
+ADD COLUMN anio_referencia SMALLINT UNSIGNED NULL
+CHECK (anio_referencia IS NULL OR (anio_referencia BETWEEN 1900 AND 2100));
+DESCRIBE ciudad;
+
+-- C5 --
+
+alter table ciudad
+modify column nombre varchar(200) not null;
+
+describe ciudad;
+
+-- C6 --
+
+-- agregar columna temporal --
+
+alter table departamento
+add column observaciones varchar(250) null;
+
+-- comprobar que el atributo fue creado --
+
+describe departamento;
+
+-- eliminar columna sin perder los demas datos --
+
+alter table departamento
+drop column observaciones;
+
+-- 4) comprobar que se elimino y los datos siguen intactos --
+
+describe departamento;
+
+select count(*) as total_departamentos from departamento;
+
+-- C7 --
+
+-- 1) estado antes del cambio (evidencia) --
+
+select codigo_divipola, nombre, poblacion_estimada, superficie_km2, anio_referencia
+from ciudad where codigo_divipola in ('05001','05088','76001','76109','76520','76834','27001','19001','52001','52356');
+
+-- 2) actualizacion de las 10 ciudades (paso comun C7)
+update ciudad
+set poblacion_estimada = case codigo_divipola
+WHEN '05001' THEN 2500000
+WHEN '05088' THEN 550000
+WHEN '76001' THEN 2200000
+WHEN '76109' THEN 310000
+WHEN '76520' THEN 350000
+WHEN '76834' THEN 210000
+WHEN '27001' THEN 130000
+WHEN '19001' THEN 320000
+WHEN '52001' THEN 400000
+WHEN '52356' THEN 115000
+END,
+superficie_km2 = CASE codigo_divipola
+WHEN '05001' THEN 380.00
+WHEN '05088' THEN 150.00
+WHEN '76001' THEN 560.00
+WHEN '76109' THEN 6078.00
+WHEN '76520' THEN 1160.00
+WHEN '76834' THEN 910.00
+WHEN '27001' THEN 3300.00
+WHEN '19001' THEN 512.00
+WHEN '52001' THEN 1100.00
+WHEN '52356' THEN 1700.00
+END, anio_referencia = 2026
+WHERE codigo_divipola IN ('05001','05088','76001','76109','76520','76834','27001','19001','52001','52356');
+
+
+-- 3) comprobacion despues del cambio (para evidencia) --
+
+select codigo_divipola, nombre, poblacion_estimada, superficie_km2, anio_referencia
+from ciudad where codigo_divipola in
+('05001','05088','76001','76109','76520','76834','27001','19001','52001','52356');
