@@ -6,7 +6,7 @@ Consultas sobre la carga original
 * Pregunta 4. Determine cuántas divisiones administrativas tiene registradas cada país, incluyendo aquellos con cero registros.
 Consultas de análisis después de la preparación común
 
-Pregunta 5. Calcule la densidad poblacional de cada ciudad que tenga población y superficie conocidas, expresada en habitantes por kilómetro cuadrado con dos decimales.
+-Pregunta 5. Calcule la densidad poblacional de cada ciudad que tenga población y superficie conocidas, expresada en habitantes por kilómetro cuadrado con dos decimales.
 Pregunta 6. Presente por país la población acumulada de las ciudades con estimaciones conocidas y la cantidad de ciudades que aportaron al cálculo. Incluya todos los países, aun si no tienen estimaciones.
 Operaciones de mantenimiento
 
