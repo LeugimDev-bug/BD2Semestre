@@ -534,3 +534,36 @@ null, 'Villa Ensayo', 8000, 25.00, 2026
 );
 
 -- comprobacion --
+
+select c.id_ciudad, c.codigo_divipola, c.nombre, c.poblacion_estimada,c.superficie_km2, c.anio_referencia, c.activo, d.nombre as division
+from ciudad c join departamento d on c.id_departamento = d.id_departamento where d.codigo_iso3166_2 = 'CO-ZPR';
+
+-- pregunta 5 --
+
+select c.id_ciudad, c.nombre, c.poblacion_estimada, c.superficie_km2, round(c.poblacion_estimada / c.superficie_km2, 2) as densidad_hab_km2 from ciudad c
+where c.poblacion_estimada is not null
+and c.superficie_km2 is not null
+order by densidad_hab_km2 desc;
+
+-- pregunta 6 --
+
+
+select p.id_pais, p.codigo_iso2, p.nombre as pais, coalesce (sum(c.poblacion_estimada), 0) as poblacion_acumulada, count(c.poblacion_estimada) as ciudades_con_estimacion
+from pais p left join departamento d on p.id_pais = d.id_pais
+left join ciudad c on d.id_departamento = c.id_departamento
+group by p.id_pais, p.codigo_iso2, p.nombre
+order by poblacion_acumulada desc, p.nombre asc;
+
+-- pregunta 7 --
+
+update ciudad
+set poblacion_estimada = 320000 where codigo_divipola = '76109';
+
+-- comprobacion --
+
+select codigo_divipola, nombre, poblacion_estimada, superficie_km2, anio_referencia
+from ciudad where codigo_divipola = '76109';
+
+-- pregunta 8 --
+
+-- esta en el script desechable --
